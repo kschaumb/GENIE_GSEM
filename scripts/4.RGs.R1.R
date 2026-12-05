@@ -146,7 +146,7 @@ plot_rg_matrix <- function(ldsc, title_text, out_path) {
     ) +
     geom_text(
       data = h2_df,
-      aes(x = Trait, y = Trait, label = sprintf("%.2f", h2)),
+      aes(x = Trait, y = Trait, label = sub("^0\\.", ".", sprintf("%.2f", h2))),  # R1: APA, no leading zero
       size = 5, fontface = "bold", color = "#1A4F66"
     ) +
     scale_fill_gradient2(low = "#1A4F66", mid = "white", high = "#EF6C45",
