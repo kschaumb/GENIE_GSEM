@@ -15,6 +15,7 @@
 #   07-08 CFA               -> gsem/gsem_output/*_cfa_R1/          (Tables S2, S5, S8)
 #   09 export CFA params    -> gsem/gsem_output/*_cfa_R1/params_R1/
 #   10-11 Aim 3             -> gsem/gsem_output/aim3_conditional_R1/ (Figure 4, Table S9)
+#   11b Aim 3 sensitivity   -> aim3_conditional_R1/aim3_sensitivity_BMI_AN_OCD.csv (BMI ~ AN + OCD; Table S9 note)
 #   12 path diagrams        -> gsem/gsem_output/*_cfa_R1/diagrams/ (drafts for Figures 2-3)
 #   13 supplemental tables  -> gsem/gsem_output/Supplemental_Tables_R1.xlsx
 #   14 supplemental figures -> gsem/gsem_output/Supplemental_Figures.R1.pdf (needs Quarto)
@@ -43,6 +44,7 @@ for (d in c("gsem/gsem_output/disorder_cfa_R1","gsem/gsem_output/symptoms_cfa_R1
 }'
 run 10_aim3_trios           'source("scripts/8.Conditional_Overlap.R1.r")'
 run 11_aim3_gmr             'source("scripts/9.GeneticMR.R1.r")'
+run 11b_aim3_sensitivity    'source("scripts/8.Sensitivity.R1.R")'
 run 12_diagrams             'source("scripts/7.CFA_Diagrams.R1.r")'
 run 13_supp_tables          'source("gsem/gsem_output/Supplemental_Tables.R1.R")'
 

@@ -16,6 +16,13 @@
 #  ANX_FS: type "binary" -> "Continuous" (factor-score GWAS; label only).
 #  Dep_Sx: Year 2025 -> 2016 (Okbay et al., 2016; label only).
 #  Neurotic: name "Neuroticisim" -> "Neuroticism" (label only).
+#  References (Table S1 labels only; checked against Crossref/PubMed/GWAS Catalog, Dec 2026):
+#   BFP: reference pointed to an unrelated paper (Li et al., 2024, Eur Heart J); the summary
+#     statistics (GWAS Catalog GCST90309831) are from Jung et al., 2024, Commun Biol
+#     (PMID 38351177; doi 10.1038/s42003-024-05874-7).
+#   AN, BEBROAD, BE_noAN: medRxiv preprint -> published version (Termorshuizen et al., 2026,
+#     Nature Mental Health; doi 10.1038/s44220-026-00698-2); Year 2025 -> 2026.
+#   MDD_WtGain_Case, MDD_WtLoss_Case: Year 2023 -> 2024 (Adams et al., 2024, Psychol Med).
 # ============================================================
 suppressPackageStartupMessages({ library(readxl); library(openxlsx); library(dplyr) })
 
@@ -45,6 +52,12 @@ s <- set_val(s, "BE_noAN", "gsem_samplePrevalence", 0.5)
 s <- set_val(s, "ANX_FS", "type", "Continuous")
 s <- set_val(s, "Dep_Sx", "Year", 2016)
 s <- set_val(s, "Neurotic", "name", "Neuroticism")
+s <- set_val(s, "BFP", "reference_doi", "DOI: 10.1038/s42003-024-05874-7")
+for (cd in c("AN", "BEBROAD", "BE_noAN")) {
+  s <- set_val(s, cd, "reference_doi", "DOI: 10.1038/s44220-026-00698-2")
+  s <- set_val(s, cd, "Year", 2026)
+}
+for (cd in c("MDD_WtGain_Case", "MDD_WtLoss_Case")) s <- set_val(s, cd, "Year", 2024)
 
 openxlsx::write.xlsx(s, out_xlsx, overwrite = TRUE)
 message("Wrote ", out_xlsx)
