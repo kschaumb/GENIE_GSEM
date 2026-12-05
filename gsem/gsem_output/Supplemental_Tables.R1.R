@@ -92,6 +92,7 @@ num_or_na <- function(x) suppressWarnings(as.numeric(x))
 st1 <- st1 %>%
   mutate(
     across(c(`Case N`, `Control N`, `Total N`), ~ round(num_or_na(.))),
+    across(c(`Population Prevalence`, `Sumstats Sample Prevalence`), ~ round(num_or_na(.), 3)),  # R1: stored as text in settings; round to 3 dp
     `GSEM N` = ifelse(is.na(num_or_na(`GSEM N`)), "Per-SNP N (from summary statistics)",
                       format(round(num_or_na(`GSEM N`)), scientific = FALSE, trim = TRUE))
   )
