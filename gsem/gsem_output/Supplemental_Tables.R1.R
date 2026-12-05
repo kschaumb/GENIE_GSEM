@@ -485,8 +485,13 @@ tidy_layout <- function(wb) {
     others <- if (ncol(df) > 1) rowSums(!is.na(df[, -1, drop = FALSE])) else rep(0, nrow(df))
     long   <- !is.na(col1) & nchar(col1) > 60 & others == 0          # note / title rows
     short  <- col1[!is.na(col1) & !long]
-    w1     <- if (length(short)) min(max(nchar(short)) + 3, 50) else 30
+    w1     <- if (length(short)) min(ceiling(max(nchar(short)) * 1.15) + 4, 55) else 30
     setColWidths(wb, sh, cols = 1, widths = w1)
+    # R1: size every other column to its longest cell (headers are bold, so allow ~15% extra plus padding)
+    if (ncol(df) > 1) for (j in 2:ncol(df)) {
+      v <- as.character(df[[j]])[!long]; v <- v[!is.na(v)]
+      if (length(v)) setColWidths(wb, sh, cols = j, widths = min(max(ceiling(max(nchar(v)) * 1.15) + 4, 10), 60))
+    }
     span <- max(ncols, 8)                       # let notes on narrow tables spread wider
     total_chars <- w1 + 12 * (span - 1)
     for (r in which(long)) {
